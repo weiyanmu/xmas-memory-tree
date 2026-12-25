@@ -367,7 +367,7 @@ function startBGM(){
   if(bgmStarted) return;
   bgmStarted=true;
   bgmAudio=$('bgmAudio');
-  if(BGM_SRC){ bgmAudio.src=BGM_SRC; bgmAudio.volume=.55; bgmAudio.muted=!soundOn; }
+  if(BGM_SRC){ bgmAudio.src=BGM_SRC; bgmAudio.volume=.42; bgmAudio.muted=!soundOn; }
   const p=bgmAudio.play(); if(p&&p.catch) p.catch(()=>{});
 }
 /* 自动播放被浏览器拦下时，首次触碰页面补启动 */
@@ -402,10 +402,10 @@ function bellNote(freq,dur,vol,delay=0){
     o.start(t); o.stop(t+dur+.05);
   });
 }
-const playBulb=()=>{ bellNote(988,.22,.12); bellNote(1319,.3,.08,.07); };
-const playOpen=()=>{ tone(440,{dur:.25,vol:.1}); tone(587,{dur:.3,vol:.09,delay:.08}); };
-const playClose=()=>{ tone(392,{dur:.22,vol:.09}); tone(330,{dur:.28,vol:.08,delay:.07}); };
-const playStar=()=>{ [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,{dur:.34,vol:.13,delay:i*.09})); };
+const playBulb=()=>{ bellNote(988,.22,.22); bellNote(1319,.3,.15,.07); };
+const playOpen=()=>{ tone(440,{dur:.25,vol:.19}); tone(587,{dur:.3,vol:.17,delay:.08}); };
+const playClose=()=>{ tone(392,{dur:.22,vol:.17}); tone(330,{dur:.28,vol:.15,delay:.07}); };
+const playStar=()=>{ [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,{dur:.34,vol:.21,delay:i*.09})); };
 function toggleSound(){
   soundOn=!soundOn;
   if(audioCtx){ ensureAudio(); if(masterGain) masterGain.gain.value=soundOn?1:0; }
